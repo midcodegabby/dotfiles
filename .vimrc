@@ -1,5 +1,7 @@
 runtime! defaults.vim
 
+filetype indent off
+
 syntax on
 
 " Richer colors (24-bit)
@@ -66,6 +68,38 @@ if &diff
     highlight DiffText guibg=#FFFF00 guifg=#000000
     highlight VertSplit guifg=#2a2a2a guibg=#2a2a2a
 endif
+
+" Latex compilation
+function! LatexPDFCompile()
+    call system('docker image inspect latex >/dev/null 2>&1')
+
+    if v:shell_error == 0
+        " % = current file loaded into vim with relative path
+        " :t - tail - cut off everything before and including the last '/'
+        " :p - absolute path
+        " :h - head - cut off everything after and including the last '/'
+        let l:tex_file = expand('%:t')
+        let l:tex_dir = expand('%:p:h')
+        let l:pdf_dir = fnamemodify(l:tex_dir, ':h') . '/pdf'
+        let l:uid = trim(system('id -u'))
+        let l:gid = trim(system('id -g'))
+
+        execute '!mkdir -p ' . l:pdf_dir
+
+        execute '!docker run --rm ' .
+                \ '-u ' . l:uid . ':' . l:gid . ' ' .
+                \ '--mount type=bind,src=' . l:tex_dir .
+                \ ',dst=/tex,ro --mount type=bind,src=' . l:pdf_dir .
+                \ ',dst=/pdf latex ' . l:tex_file
+    else
+        echo "ERROR: Docker container 'latex' does not exist"
+    endif
+endfunction
+
+augroup LatexAutoCompile
+    autocmd!
+    autocmd BufWritePost *.tex call LatexPDFCompile()
+augroup END
 
 " Source local vim rules
 if filereadable(expand("$HOME/.vimrc.local"))

@@ -51,7 +51,7 @@ check_and_create_symlink() {
                 create_symlink "${file_path}" "${link_path}"
                 return 0
             else
-                printf "${BYELLOW}WARNING: local version or expired symlink of %s already exists, skipping link...\n" "${link_path}"
+                printf "${BYELLOW}WARNING:${NO_COLOR}local version or expired symlink of %s already exists, skipping link...\n" "${link_path}"
                 return 1
             fi
         else

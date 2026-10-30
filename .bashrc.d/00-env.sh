@@ -2,6 +2,7 @@
 
 # Editor
 export EDITOR='vim'
+export SYSTEMD_EDITOR='vim'
 export VISUAL='vim'
 
 # XDG directory variable - typically ~/.config
@@ -9,3 +10,5 @@ export VISUAL='vim'
 
 # General workspace
 export PRJ="${HOME}/workspace/projects"
+export GUIDES="${HOME}/workspace/guides"
+export TFTP_DIR="/var/lib/tftpboot"
