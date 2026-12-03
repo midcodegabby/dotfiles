@@ -2,6 +2,8 @@ runtime! defaults.vim
 
 filetype indent off
 
+set colorcolumn=80
+
 syntax on
 
 " Richer colors (24-bit)

@@ -7,3 +7,5 @@
 	prompt = false
 [push]
 	autoSetupRemote = true
+[ini]
+	defaultBranch = main
