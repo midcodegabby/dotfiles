@@ -38,13 +38,16 @@ set -o vi
 # Expand env vars when autocompleting
 shopt -s direxpand
 
-# Allow Ctrl+s to do forward search rather than freezing the terminal
-stty -ixon
+# Prevent stty commands from running in non-terminal environments
+if [[ $- == *i* ]]; then
+    # Allow Ctrl+s to do forward search rather than freezing the terminal
+    stty -ixon
+fi
+
+load_toolchains
 
 # DO LAST ######################################################################
 # Source local machine .bashrc if present ######################################
 if [[ -f "${HOME}/.bashrc.local" ]]; then
     . "${HOME}/.bashrc.local"
 fi
-
-load_toolchains

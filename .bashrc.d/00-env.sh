@@ -10,5 +10,6 @@ export VISUAL='vim'
 
 # General workspace
 export PRJ="${HOME}/workspace/projects"
+export KB="${PRJ}/kbase"
 export GUIDES="${HOME}/workspace/guides"
 export TFTP_DIR="/var/lib/tftpboot"

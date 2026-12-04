@@ -5,7 +5,9 @@
 	tool = vimdiff
 [difftool]
 	prompt = false
+[init]
+	defaultBranch = main
+[checkout]
+	defaultRemote = origin
 [push]
 	autoSetupRemote = true
-[ini]
-	defaultBranch = main
